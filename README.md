@@ -13,9 +13,9 @@ Open `/docs/` on the URL that Astro prints. Use `preview` after `build` to test 
 
 ## Shared docs kit
 
-The private `@southneuhof/loom-m3-docs-kit` package owns the Astro shell, navigation, search, article layout, and motion. Carta installs a versioned archive from `vendor/`. A clean checkout needs no separate Loom M3 checkout.
+The `@southneuhof/loom-m3-docs-kit` npm package owns the Astro shell, navigation, search, article layout, and motion.
 
-Edit the package in `packages/loom-m3-docs-kit` in the Loom M3 repository, pack a new archive, and update `package.json` and `pnpm-lock.yaml` together.
+Edit the package in `packages/loom-m3-docs-kit` in the Loom M3 repository, bump its version, and push to `main` to publish automatically. Then run `pnpm up @southneuhof/loom-m3-docs-kit` here.
 
 ## Edit the site
 

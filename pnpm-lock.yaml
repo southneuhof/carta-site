@@ -122,8 +122,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
       '@southneuhof/loom-m3-docs-kit':
-        specifier: file:vendor/southneuhof-loom-m3-docs-kit-0.1.4.tgz
-        version: file:vendor/southneuhof-loom-m3-docs-kit-0.1.4.tgz(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)
+        specifier: ^0.1.4
+        version: 0.1.4(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)
       astro:
         specifier: 6.4.8
         version: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1)
@@ -1396,9 +1396,8 @@ packages:
       tailwind-merge:
         optional: true
 
-  '@southneuhof/loom-m3-docs-kit@file:vendor/southneuhof-loom-m3-docs-kit-0.1.4.tgz':
-    resolution: {integrity: sha512-VMZIJZJ5RJQRnDoeYxrd73u2pUSUhJgkTHjMUHDtWE3qrmUT4GbSlO1MlDvOtJCZJJSM7FZMryCNRcPSyyUhGw==, tarball: file:vendor/southneuhof-loom-m3-docs-kit-0.1.4.tgz}
-    version: 0.1.4
+  '@southneuhof/loom-m3-docs-kit@0.1.4':
+    resolution: {integrity: sha512-skSHUA4efYjgsK/63vaoPRL4MiLIU7W8PTG879NxKw0hpRiuVodJp/I/jwU6HkLsnryuyQEt39TjnmIRoXFOEQ==}
     peerDependencies:
       astro: ^6.4.8
       tailwindcss: ^4.3.5
@@ -4551,7 +4550,7 @@ snapshots:
       '@kyralabs/m3e-shapes': 1.8.0
       '@ui-sdk/core': 0.1.0-beta.19
 
-  '@southneuhof/loom-m3-docs-kit@file:vendor/southneuhof-loom-m3-docs-kit-0.1.4.tgz(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)':
+  '@southneuhof/loom-m3-docs-kit@0.1.4(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)':
     dependencies:
       '@expressive-code/plugin-line-numbers': 0.42.0
       '@southneuhof/loom-m3-astro': 0.1.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
