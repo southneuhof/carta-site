@@ -1,5 +1,5 @@
 ---
-title: Configure, deploy, and update
+title: Deploy and maintain
 description: Switch to PostgreSQL, configure S3 storage, run verification gates, host the app, and pull upstream updates.
 ---
 ## Switch from local PGlite to PostgreSQL
@@ -86,7 +86,7 @@ pnpm verify:module --scope web --fast
 pnpm verify:module
 ```
 
-Run `pnpm format` if web formatting fails. Failure logs are written to `.local/verification/verify-module/`.
+Run `pnpm format` if web formatting fails. Checks write failure logs to `.local/verification/verify-module/`.
 
 Run browser checks with a local JSON config:
 
@@ -111,6 +111,8 @@ Example config:
 ```
 
 Use `CARTA_ADMIN_EMAIL` and `CARTA_ADMIN_PASSWORD` from `apps/api/.env`. Stop `pnpm dev` before running `startServers: true` against local PGlite, and point mutating scripts at an isolated database. Pass `--script <path.mjs>` for multi-step interactions, then check `report.json` and `contact-sheet.png`. Run database-sharing commands one at a time.
+
+Before closing a module task, confirm that `plans/<module>/design.md` shows `Implementation: Current`, every requested check passed with no unexplained skips, and no files under `packages/` changed unless you intended a framework edit.
 
 ## Pair the web app with another backend
 

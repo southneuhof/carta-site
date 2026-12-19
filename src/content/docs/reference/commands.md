@@ -1,6 +1,6 @@
 ---
 title: Commands and workspace
-description: Root commands, package scripts, directory layout, skills, environment files, and starter API routes.
+description: Root commands, package scripts, workspace layout, skills, environment files, starter API routes, and Markdown endpoints.
 ---
 ## Root workspace commands
 
@@ -125,3 +125,16 @@ Routes under `apps/api/src/routes/(authenticated)/` require a Better Auth sessio
 | `/roles` | Authenticated with permission | Starter role management |
 | `/permissions` | Authenticated with permission | Starter permission catalog |
 | `/files` | Authenticated | Presigned S3 upload URLs, downloads, listing, and deletion |
+
+## Markdown endpoints
+
+Plain-text and Markdown versions of the docs:
+
+| Endpoint | Purpose |
+| --- | --- |
+| [`/setup.md`](/setup.md) | Step-by-step setup instructions for creating and starting a new Carta app |
+| [`/llms.txt`](/llms.txt) | Compact index of Carta documentation with inline setup instructions |
+| [`/llms-full.txt`](/llms-full.txt) | Complete Carta documentation combined in one Markdown file |
+| `/docs/<slug>.md` | Markdown version of any docs page (for example, `/docs/how-carta-works.md`) |
+
+UI components in `packages/loom` are documented at [Loom M3](https://loom-m3.southneuhof.tech/).

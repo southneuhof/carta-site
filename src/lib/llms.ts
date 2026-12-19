@@ -1,13 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { demos } from './demos'
 import { docsNavigation } from '../navigation'
+import { setupInstructions } from './setup-instructions'
 
 export const defaultSiteUrl = new URL('https://carta.southneuhof.tech')
 
 const siteSummary = 'A foundation for software you own. Carta is a TypeScript workspace with a Hono and Drizzle API, a Vue 3 web app, and an OpenAPI 3.1 contract.'
-const demosDescription = 'Sample apps built with Carta. Try them in your browser.'
+const demosDescription = 'Sample apps you can try in your browser.'
 const externalNotes: Record<string, string> = {
-  'Loom M3': 'Material 3 component library used by Carta.',
   GitHub: 'Carta source repository.',
 }
 
@@ -26,18 +26,15 @@ export function docCanonicalPath(id: string): string {
 }
 
 function rewriteDocLinks(body: string, siteUrl: URL): string {
-  return body.replace(/\]\((\/docs(?:\/[^)#]*)?\/?)(#[^)]*)?\)/g, (_match, rawPath: string, hash = '') => {
-    const clean = rawPath.replace(/\/+$/, '')
-    const id = clean === '/docs' ? 'start' : clean.slice('/docs/'.length)
-    return `](${new URL(docMarkdownPath(id), siteUrl).href}${hash})`
-  })
-}
-
-function extractSetupPrompt(startBody: string): string {
-  const blocks = [...startBody.matchAll(/```text\n([\s\S]*?)\n```/g)].map(([, block = '']) => block.trim())
-  const fullPrompt = blocks.find((block) => block.includes('create-carta-app'))
-  if (!fullPrompt) throw new Error('Missing setup prompt block in start.md.')
-  return fullPrompt
+  return body
+    .replace(/\]\((\/docs(?:\/[^)#]*)?\/?)(#[^)]*)?\)/g, (_match, rawPath: string, hash = '') => {
+      const clean = rawPath.replace(/\/+$/, '')
+      const id = clean === '/docs' ? 'start' : clean.slice('/docs/'.length)
+      return `](${new URL(docMarkdownPath(id), siteUrl).href}${hash})`
+    })
+    .replace(/\]\((\/(?:setup\.md|llms(?:-full)?\.txt))(#[^)]*)?\)/g, (_match, rawPath: string, hash = '') =>
+      `](${new URL(rawPath, siteUrl).href}${hash})`,
+    )
 }
 
 export function renderDocMarkdown(entry: CollectionEntry<'docs'>, siteUrl: URL): string {
@@ -79,7 +76,7 @@ export function renderLlmsTxt(docs: CollectionEntry<'docs'>[], siteUrl: URL): st
   const titles = Object.fromEntries(docs.map(({ id, data }) => [id, data.title]))
   const { navigation } = docsNavigation(titles)
   const fullUrl = new URL('/llms-full.txt', siteUrl).href
-  const setupPrompt = extractSetupPrompt(docsById.get('start')?.body ?? '')
+  const setupUrl = new URL('/setup.md', siteUrl).href
 
   const formatDocLink = (id: string, title: string) => {
     const url = new URL(docMarkdownPath(id), siteUrl).href
@@ -87,10 +84,13 @@ export function renderLlmsTxt(docs: CollectionEntry<'docs'>[], siteUrl: URL): st
     return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`
   }
 
-  const startLinks: string[] = []
+  const startLinks: string[] = [
+    `- [Setup instructions](${setupUrl}): Step-by-step instructions to install tools, create a Carta app, and start it locally.`,
+  ]
   const groupBlocks: string[] = []
   const optionalLinks: string[] = [
     `- [Full documentation](${fullUrl}): Complete Carta documentation combined in one Markdown file.`,
+    '- [Loom M3](https://loom-m3.southneuhof.tech/): Material 3 component library used by Carta.',
   ]
 
   for (const item of navigation) {
@@ -109,9 +109,9 @@ export function renderLlmsTxt(docs: CollectionEntry<'docs'>[], siteUrl: URL): st
     '',
     `> ${siteSummary}`,
     '',
-    'When a user asks you to set up Carta (for example, "Help me set up carta.southneuhof.tech"), follow these instructions:',
+    `When a user asks you to set up Carta (for example, "Help me set up Carta: ${setupUrl}"), follow these instructions:`,
     '',
-    setupPrompt,
+    setupInstructions,
     '',
     `For the full documentation in one file, fetch [llms-full.txt](${fullUrl}).`,
     '',

@@ -1,39 +1,34 @@
 ---
-title: Check the result
-description: Verify changes with automated checks, browser screenshots, and manual testing.
+title: Test and go live
+description: Verify changes in your browser and see what you need to host the app.
 ---
-## Run automated checks and browser proof
+## Run checks
 
-Stop `pnpm dev` first, then run both checks:
+After a build or fix, have your agent run automated checks and inspect the app in a browser:
 
 ```text
-Run pnpm verify:module and run browser proof with pnpm verify:ui on the Suppliers list, create, and edit screens.
-Capture desktop and mobile screenshots, check for browser console or network errors, and report every result and any skipped checks.
+Verify the Suppliers feature.
+Run all automated checks, open the list, create, and edit screens on desktop and mobile sizes, check for errors, and show me the screenshots.
+Restart the app when you finish.
 ```
 
-- `pnpm verify:module` checks builds, TypeScript types, API contracts, and automated tests.
-- `pnpm verify:ui` opens the app in a browser on desktop and mobile viewports and logs console or network errors.
-
-## Inspect screenshots
-
-Check two files in the `verify:ui` output folder:
-
-- `contact-sheet.png` shows desktop and mobile screenshots side by side.
-- `report.json` lists tested routes with console and network error counts.
+Checks verify that data, screens, and permissions match, and capture desktop and mobile screenshots you can inspect.
 
 ## Test the app yourself
 
-Start `pnpm dev` and test four cases in your browser:
+Open your app in the browser and try four checks:
 
 1. Create, edit, search, and filter records.
 2. Submit invalid input, duplicate codes, or blocked status changes.
-3. Sign in with a restricted role and confirm protected actions stay blocked.
-4. Reload after saving to confirm changes persist.
+3. Sign in with a limited role and confirm protected actions stay blocked.
+4. Reload the page after saving to confirm changes stay saved.
 
-## Check the summary
+## Going live
 
-Before finishing a task, confirm that:
+Local runs keep data and uploaded files on your computer. To share the app with a team, you need:
 
-1. `plans/<module>/design.md` shows `Implementation: Current`.
-2. Every requested check ran and passed with no unexplained skips.
-3. No files under `packages/` changed unless you asked for a framework edit.
+- A host for the API and web app.
+- A PostgreSQL database.
+- An S3-compatible bucket (such as AWS S3 or Cloudflare R2) if the app uploads files.
+
+See [Deploy and maintain](/docs/guides/configure-and-deploy/) for the setup steps.

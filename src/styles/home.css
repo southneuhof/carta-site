@@ -44,7 +44,7 @@ header a {
 }
 header a:focus-visible {
   outline: 3px solid currentColor;
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 ::selection {
   background: #ffdbca;
@@ -67,7 +67,7 @@ header {
   font-size: 31px;
   font-weight: 590;
   letter-spacing: -0.04em;
-  gap: 9px;
+  gap: 8px;
 }
 .brand::before {
   content: '';
@@ -83,7 +83,7 @@ nav {
 }
 nav a {
   min-height: 44px;
-  transition: opacity 0.2s;
+  transition: opacity 150ms ease-out;
 }
 nav a:hover {
   opacity: 0.8;
@@ -206,7 +206,7 @@ h1 > span,
   }
   .brand {
     font-size: 24px;
-    gap: 7px;
+    gap: 8px;
   }
   nav {
     font-size: 14px;

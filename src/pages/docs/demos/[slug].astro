@@ -38,11 +38,11 @@ const headings = [
 >
   <DocsHero id="overview" title={demo.title} description={demo.overview}>
     <div class="demo-hero-actions">
-      <Button as="a" href={demo.sourceUrl} target="_blank" rel="noopener" variant="outlined" size="md">
-        Source on GitHub
-      </Button>
       <Button as="a" href={demo.liveUrl} target="_blank" rel="noopener" variant="filled" size="md">
         Launch demo
+      </Button>
+      <Button as="a" href={demo.sourceUrl} target="_blank" rel="noopener" variant="outlined" size="md">
+        Source on GitHub
       </Button>
     </div>
     <div slot="media" class="demo-hero-media">
@@ -63,6 +63,7 @@ const headings = [
 
       <section aria-labelledby="accounts">
         <h2 id="accounts">Demo accounts</h2>
+        <p>Pick any account from <strong>Switch account</strong> in the bottom-left menu.</p>
         <table class="docs-table">
           <thead>
             <tr>
@@ -90,7 +91,7 @@ const headings = [
   .demo-hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-block-start: 0.5rem;
   }
 

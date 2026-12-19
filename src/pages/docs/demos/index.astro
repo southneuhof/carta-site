@@ -14,15 +14,13 @@ const { navigation, pages } = docsNavigation(titles)
 const index = pages.findIndex(page => page.id === 'demos')
 const previous = pages[index - 1]
 const next = pages[index + 1]
-const description = 'Sample apps built with Carta. Try them in your browser.'
+const description = 'Sample apps you can try in your browser.'
 ---
 
 <CartaDocsLayout title="Live demos" description={description} navigation={navigation}>
   <div class="demos-catalog">
     <DocsHero id="demos-title" title="Live demos" description={description}>
-      <Button as="a" href="/docs/" variant="tonal">
-        Get started <span slot="trailing" class="demos-arrow" aria-hidden="true">→</span>
-      </Button>
+      <Button as="a" href="/docs/" variant="tonal">Get started</Button>
       <div slot="media" class="demos-art">
         <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
           <path fill="#522f4c" d="M0 0H400V320H0Z" />
@@ -38,7 +36,7 @@ const description = 'Sample apps built with Carta. Try them in your browser.'
 
     <div class="demos-body">
       <section class="demos-section" aria-labelledby="featured-demos-title">
-        <h2 id="featured-demos-title">Featured apps</h2>
+        <h2 id="featured-demos-title">Sample apps</h2>
         <DocsGallery>
           {demos.map(demo => (
             <DocsGalleryCard
@@ -82,12 +80,6 @@ const description = 'Sample apps built with Carta. Try them in your browser.'
     position: absolute;
     width: 100%;
     height: 100%;
-  }
-
-  .demos-arrow {
-    flex-shrink: 0;
-    font-size: 1.18em;
-    line-height: 0.8;
   }
 
   .demos-body {

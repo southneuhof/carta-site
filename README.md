@@ -19,7 +19,7 @@ Edit the package in `packages/loom-m3-docs-kit` in the Loom M3 repository, bump 
 
 ## Edit the site
 
-- Edit the homepage in `public/index.html`. Its styles and scripts stay separate from the docs.
+- Edit the homepage in `src/pages/index.astro`. Its styles and scripts stay separate from the docs.
 - Add or edit Markdown pages under `src/content/docs/`. Give each page a `title` and `description` in frontmatter.
 - Register every page's extensionless path in `src/navigation.ts` to set the sidebar and reading order. The `start` page maps to `/docs/`.
 

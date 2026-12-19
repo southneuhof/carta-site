@@ -13,7 +13,7 @@ A Carta repository separates your application code from framework packages and c
 | `plans/` | Your project | Module plans at `plans/<module>/design.md` |
 | `CONTEXT.md` | Your project | Shared domain vocabulary |
 | `packages/sprindle` | Carta subtree | File-based Hono routing, scopes, entities, access guards, and OpenAPI 3.1 compiler |
-| `packages/loom` | Carta subtree | Vue resources, list, detail, and form views, filters, dialogs, and inputs |
+| `packages/loom` | Carta subtree | Vue resources, list, detail, and form views, filters, dialogs, and inputs built on [Loom M3](https://loom-m3.southneuhof.tech/) |
 | `packages/spool` | Carta subtree | Browser print PDF and Excel XLSX exports |
 
 Keeping product logic inside `apps/` lets you pull upstream framework updates with `pnpm carta:update` without conflicts in your application code.
@@ -25,7 +25,8 @@ Conventions live in the repository as plain files so people and agents follow th
 - `AGENTS.md` defines project rules, verification gates, and workflow triggers.
 - `CONTEXT.md` defines domain terms so names stay consistent across screens and schemas.
 - `DESIGN.md` defines layout, spacing, copy, and component rules for `apps/web`.
-- `plans/<module>/design.md` records approved module behavior, permissions, and workflows.
+- `plans/<module>/design.md` records approved module behavior, permissions, and workflows (tracking `Draft`, `Design: Approved`, and `Implementation: Current`).
+- `docs/adr/` stores project-wide architecture decision records.
 - `.agents/skills/` holds task playbooks for planning, API routes, Vue pages, forms, and verification.
 
 ## OpenAPI 3.1 boundary

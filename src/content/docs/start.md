@@ -1,43 +1,31 @@
 ---
 title: Get started
-description: Create a Carta project and run it locally, even on a brand-new computer.
+description: Set up a Carta app and run it on your computer.
 ---
+Carta is a foundation for software you own. Start with a working app on your computer, then describe the features you need. See sample apps in [Live demos](/docs/demos/).
+
 ## What you need
 
-- An AI agent such as Claude Code, Cursor, Codex, or Antigravity
+- An AI agent such as [Claude Code](https://claude.com/product/claude-code), [Cursor](https://cursor.com/), [Codex](https://openai.com/codex/), or [Antigravity](https://antigravity.google/).
 
-You do not need to install Git, Node.js, pnpm, or a database server first. Your agent checks your computer, installs any missing tools automatically where possible, creates the project, and starts the app.
+Your agent checks your computer, installs what it needs, creates the app, and starts it.
 
-For production PostgreSQL and S3 storage later, see [Configure, deploy, and update](/docs/guides/configure-and-deploy/).
+## Set up your app
 
-## Create and start the app
-
-Open an empty folder in your agent and ask:
+Create an empty folder for your app, open it in your agent, and paste this:
 
 ```text
-Help me set up carta.southneuhof.tech
+Help me set up Carta: https://carta.southneuhof.tech/setup.md
 ```
 
-If your agent cannot browse the web, paste this full prompt instead:
+Your agent follows the [setup instructions](/setup.md), sets up Carta inside that folder, and prints your local sign-in link, email, and password in chat.
 
-```text
-Set up a new Carta app named my-app in this folder. Handle as much of the setup automatically as you can, explain progress in plain language, and do not assume I have developer tools installed:
-1. Detect my operating system and check whether Git, Node.js 24 or newer, and pnpm are installed.
-2. Install any missing or outdated tools automatically using the standard method for my OS (such as winget on Windows, Homebrew or official installers on macOS, or the system package manager on Linux, plus npm install -g pnpm once Node.js is ready). Only ask me to step in when an action requires my input (such as a system password, an OS install prompt, or restarting the terminal), then verify the installed versions before continuing.
-3. Run npx --yes create-carta-app@latest my-app and read my-app/AGENTS.md. This installs dependencies, creates local .env files with embedded PGlite under .local/db/ and local file storage under .local/storage/, migrates the development database, and seeds the default starter administrator account.
-4. Inside my-app, run pnpm module:preflight -- --needs api,web,test,storage and start the dev server (pnpm dev) in the background so it stays running.
-5. Print the running local sign-in URL and the starter administrator email and password (CARTA_ADMIN_EMAIL and CARTA_ADMIN_PASSWORD from apps/api/.env) in chat, and tell me I can change them later. Do not print other secrets.
-6. Remind me to open the my-app folder directly in my agent before asking for new features.
-```
+If your agent cannot open links, open [setup.md](/setup.md), copy the text, and paste it into chat.
 
-To run setup commands manually in a terminal, see [Commands and workspace](/docs/reference/commands/).
+For manual terminal setup, see [Commands and workspace](/docs/reference/commands/).
 
 ## Sign in
 
-Open `http://localhost:5181`, or the URL your agent printed, and sign in with the starter administrator email and password that your agent printed (stored in `apps/api/.env`).
+Open the link your agent prints (usually `http://localhost:5181`) and sign in with the email and password from chat.
 
-The starter app includes a dashboard and Settings for Users, Roles, and Permissions.
-
-## Open the project folder
-
-Before asking for new features, close the parent folder and open `my-app` as your workspace root.
+Your starter app includes a dashboard and Settings for Users, Roles, and Permissions. You can change the starter password in Settings anytime.

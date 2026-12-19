@@ -1,55 +1,55 @@
 ---
-title: Build your first module
-description: Add a Suppliers module by writing rules, approving a plan, and testing the result.
+title: Build your first feature
+description: Add a Suppliers feature by describing your rules, approving a plan, and testing the result.
 ---
-Add a Suppliers module to the starter app from [Get started](/docs/). Open `my-app` directly as your workspace root before starting.
+This guide adds a Suppliers feature to the starter app from [Get started](/docs/). Keep your app folder open in your agent.
 
 ## Step 1. Describe your rules
 
 Paste this prompt into your agent:
 
 ```text
-Draft an initial plan for a Suppliers module in plans/suppliers/design.md.
+Plan a Suppliers feature for my app.
 
-Requirements:
+Rules:
 - Each supplier has a code, name, contact email, and status (active or inactive).
-- Supplier codes must be unique regardless of letter case (SUP-01 and sup-01 conflict).
+- Supplier codes must be unique even if the capitalization differs (SUP-01 and sup-01 conflict).
 - Users with manage-suppliers permission can create, edit, and deactivate suppliers.
 - Users with view-suppliers permission can search and view suppliers, but cannot change them.
 - Deactivated suppliers stay in the list for history and cannot be deleted.
 
-Ask me only about unresolved behavior, access, or data choices. Do not write application code yet.
+Ask me only about open questions on behavior, access, or data. Do not build it yet.
 ```
 
-Your agent writes a draft in `plans/suppliers/design.md`. Read it and answer any open questions.
+Your agent drafts a plan for your review. Read through it and answer any open questions.
 
 ## Step 2. Approve the plan
 
-Once the plan looks right, approve it:
+Once the plan matches what you want, approve it:
 
 ```text
-The Suppliers plan in plans/suppliers/design.md looks right.
-Approve the plan and mark it Design: Approved. Do not start building yet.
+The Suppliers plan looks right. Approve it, and wait for me before building.
 ```
 
-## Step 3. Build the module
+## Step 3. Build it
 
-Stop `pnpm dev` so migrations can run against the local database, then send this prompt:
+Tell your agent to build the approved plan:
 
 ```text
-Implement plans/suppliers/design.md.
-Follow our project rules for database changes, permissions, web screens, and tests.
-Run the module checks and browser proof on desktop and mobile viewports, and report every check and any open gaps.
+Build the approved Suppliers plan.
+Run all checks, test the desktop and mobile screens in a browser, and restart the app when you finish.
+Report what passed and any remaining gaps.
 ```
 
-When checks pass, the plan updates to `Implementation: Current`.
+Your agent builds the database, pages, and permissions, checks its work, and starts your app again.
 
-## Step 4. Test in the browser
+## Step 4. Try it in your browser
 
-Start `pnpm dev` and open the app:
+Open your app in the browser and test four things:
 
 1. Open Suppliers in the sidebar.
 2. Create a supplier with code `SUP-01`.
-3. Try creating `sup-01` and confirm it rejects the duplicate code.
+3. Try creating `sup-01` and confirm the app rejects the duplicate code.
 4. Deactivate `SUP-01` and confirm it stays in the list.
-5. Check `contact-sheet.png` from the verification output.
+
+You can also ask your agent to show you the desktop and mobile screenshots it captured.
