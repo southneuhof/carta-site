@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content'
-import Button from '@southneuhof/loom-m3-astro/Button.astro'
 import DocsGallery from '@southneuhof/loom-m3-docs-kit/DocsGallery.astro'
 import DocsGalleryCard from '@southneuhof/loom-m3-docs-kit/DocsGalleryCard.astro'
 import DocsHero from '@southneuhof/loom-m3-docs-kit/DocsHero.astro'
@@ -20,7 +19,6 @@ const description = 'Sample apps you can try in your browser.'
 <CartaDocsLayout title="Live demos" description={description} navigation={navigation}>
   <div class="demos-catalog">
     <DocsHero id="demos-title" title="Live demos" description={description}>
-      <Button as="a" href="/docs/" variant="tonal">Get started</Button>
       <div slot="media" class="demos-art">
         <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
           <path fill="#522f4c" d="M0 0H400V320H0Z" />
