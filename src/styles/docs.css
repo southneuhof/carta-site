@@ -16,6 +16,11 @@
   mask: url("/assets/carta-mark.svg") center / contain no-repeat;
 }
 
+.docs-navigation > .docs-nav-link,
+.docs-nav-group > summary .docs-nav-link {
+  font-weight: 600;
+}
+
 .demo-preview-dark { display: none; }
 .dark .demo-preview-light { display: none; }
 .dark .demo-preview-dark { display: block; }

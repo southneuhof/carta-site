@@ -119,11 +119,11 @@ importers:
         specifier: 6.0.1
         version: 6.0.1(@types/node@26.6.12)(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(jiti@2.7.0)(lightningcss@1.33.0)(vue@3.5.47(typescript@6.0.2))(yaml@2.9.1)
       '@southneuhof/loom-m3-astro':
-        specifier: 0.1.0
-        version: 0.1.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
+        specifier: 0.1.1
+        version: 0.1.1(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
       '@southneuhof/loom-m3-docs-kit':
-        specifier: ^0.1.4
-        version: 0.1.4(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)
+        specifier: ^0.1.5
+        version: 0.1.5(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)
       astro:
         specifier: 6.4.8
         version: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1)
@@ -1375,35 +1375,27 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@southneuhof/loom-m3-astro@0.1.0':
-    resolution: {integrity: sha512-S5aEQmuhlvxoMPdF/CEtuhIf8TLvQzs4CzaB5uaoUEEz0uRI6DqoW+SLqDMX//sfz51Pc305Yj9cnYni4jEcAg==}
+  '@southneuhof/loom-m3-astro@0.1.1':
+    resolution: {integrity: sha512-1aadDLDxW1cEiKldXVHN2izZr6WflCKh+kdLNiWqqqY3SmHD9JQbIV8HWdgJTv1u5+T0mGF9krkw98V+5WvDPw==}
     peerDependencies:
       astro: ^5.0.0 || ^6.0.0
 
-  '@southneuhof/loom-m3-core@0.1.0':
-    resolution: {integrity: sha512-uKXHGrLg/3XxycLFpdnzT+/QOm3SjvlhyJO75bfPel2crn1djdSEZg9as1sSkVfPtUI/DhFeFHz/uokm5RFZug==}
+  '@southneuhof/loom-m3-core@0.1.2':
+    resolution: {integrity: sha512-wxP0A4IjqB6yz4i5ZPQKyp4FvnNPWy3ohvxA3Ib+Win1v/XNlj1Ms7eRD5VoAKLgsPDMVh8QUb8JL0W/i5nUdg==}
     peerDependencies:
       tailwind-merge: ^3.7.1
     peerDependenciesMeta:
       tailwind-merge:
         optional: true
 
-  '@southneuhof/loom-m3-core@0.1.1':
-    resolution: {integrity: sha512-uWGjTYK+0J3u8dLBCJCjFtMNfHk/NVccUMVimTGkI4rya5adkvqKunLmsPFB+CrtOV0mZ4f9aiVWokn88g6gpg==}
-    peerDependencies:
-      tailwind-merge: ^3.7.1
-    peerDependenciesMeta:
-      tailwind-merge:
-        optional: true
-
-  '@southneuhof/loom-m3-docs-kit@0.1.4':
-    resolution: {integrity: sha512-skSHUA4efYjgsK/63vaoPRL4MiLIU7W8PTG879NxKw0hpRiuVodJp/I/jwU6HkLsnryuyQEt39TjnmIRoXFOEQ==}
+  '@southneuhof/loom-m3-docs-kit@0.1.5':
+    resolution: {integrity: sha512-dOdnBxWmEvv55DdOWu1967juH+KVAkLiHxeqQMz62T/z5E/ogDwTP9zBJoLPvyCIwIGOpdqFaEU5unx3kIGgqw==}
     peerDependencies:
       astro: ^6.4.8
       tailwindcss: ^4.3.5
 
-  '@southneuhof/loom-m3-web@0.1.0':
-    resolution: {integrity: sha512-2TB6LTKhaeo+CZHzrA+JEXEGEVNOEEMZmrTuqZHhdvgWgSGPbFg3NEtyvjoDLSSJPI1OO8g/icKSx5WB7Kp+Vg==}
+  '@southneuhof/loom-m3-web@0.1.1':
+    resolution: {integrity: sha512-D/4M1t0S0yN1ABSOvf2d7/sCQeTjI6+KeNwDR3LYB4eyxEnGTCfF9M/LXdtsNB8Gn8QoC3V2G4CxsqNGC/HKuQ==}
 
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
@@ -4530,32 +4522,27 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@southneuhof/loom-m3-astro@0.1.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))':
+  '@southneuhof/loom-m3-astro@0.1.1(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))':
     dependencies:
-      '@southneuhof/loom-m3-core': 0.1.0
-      '@southneuhof/loom-m3-web': 0.1.0
+      '@southneuhof/loom-m3-core': 0.1.2
+      '@southneuhof/loom-m3-web': 0.1.1
       '@ui-sdk/core': 0.1.0-beta.19
       '@ui-sdk/web': 0.1.0-beta.19(@ui-sdk/core@0.1.0-beta.19)
       astro: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1)
     transitivePeerDependencies:
       - tailwind-merge
 
-  '@southneuhof/loom-m3-core@0.1.0':
+  '@southneuhof/loom-m3-core@0.1.2':
     dependencies:
       '@kyralabs/m3e-shapes': 1.8.0
       '@ui-sdk/core': 0.1.0-beta.19
 
-  '@southneuhof/loom-m3-core@0.1.1':
-    dependencies:
-      '@kyralabs/m3e-shapes': 1.8.0
-      '@ui-sdk/core': 0.1.0-beta.19
-
-  '@southneuhof/loom-m3-docs-kit@0.1.4(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)':
+  '@southneuhof/loom-m3-docs-kit@0.1.5(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))(tailwindcss@4.3.5)':
     dependencies:
       '@expressive-code/plugin-line-numbers': 0.42.0
-      '@southneuhof/loom-m3-astro': 0.1.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
-      '@southneuhof/loom-m3-core': 0.1.1
-      '@southneuhof/loom-m3-web': 0.1.0
+      '@southneuhof/loom-m3-astro': 0.1.1(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
+      '@southneuhof/loom-m3-core': 0.1.2
+      '@southneuhof/loom-m3-web': 0.1.1
       astro: 6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1)
       astro-expressive-code: 0.42.0(astro@6.4.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(yaml@2.9.1))
       pagefind: 1.6.0
@@ -4563,9 +4550,9 @@ snapshots:
     transitivePeerDependencies:
       - tailwind-merge
 
-  '@southneuhof/loom-m3-web@0.1.0':
+  '@southneuhof/loom-m3-web@0.1.1':
     dependencies:
-      '@southneuhof/loom-m3-core': 0.1.0
+      '@southneuhof/loom-m3-core': 0.1.2
       '@ui-sdk/core': 0.1.0-beta.19
       '@ui-sdk/web': 0.1.0-beta.19(@ui-sdk/core@0.1.0-beta.19)
     transitivePeerDependencies:
