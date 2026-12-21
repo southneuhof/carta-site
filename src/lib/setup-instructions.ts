@@ -10,8 +10,8 @@ export const setupInstructions = `Help the user set up a new Carta app. Handle a
      - \`pnpm --filter @southneuhof/api db:migrate\`
      - \`pnpm --filter @southneuhof/api db:seed\`
    - If the current working folder is not empty: ask the user what to name the new app folder (or default to \`my-app\`), then run \`npx --yes create-carta-app@latest <folder-name>\` and continue inside that folder.
-4. Read project rules and verify: read \`AGENTS.md\` in the app folder and run \`pnpm module:preflight -- --needs api,web,test,storage\`. Start \`pnpm dev\` in the background only if the user can open local ports in their browser.
-5. Hand off in plain language: if a local dev server is reachable by the user, share its URL and the starter administrator email and password (\`CARTA_ADMIN_EMAIL\` and \`CARTA_ADMIN_PASSWORD\` from \`apps/api/.env\`, without printing other secrets). Continue with what the user asked to build, or ask what they want to build first.
+4. Read project rules and verify: read \`AGENTS.md\` in the app folder and run \`pnpm module:preflight -- --needs api,web,test,storage\`.
+5. Hand off in plain language: if the user can open local ports in their browser, start \`pnpm dev\` in the background and share the web URL with the starter administrator email and password (\`CARTA_ADMIN_EMAIL\` and \`CARTA_ADMIN_PASSWORD\` from \`apps/api/.env\`, without printing other secrets). Continue with what the user asked to build, or ask what they want to build first.
 
 Note for future tasks in this app:
 - Local development uses embedded PGlite under \`.local/db/\`, which allows one process at a time. Stop any running \`pnpm dev\` process before migrations, seeds, checks, or browser verification, and restart it afterward if needed.`
