@@ -1,5 +1,6 @@
 ---
 import Button from '@southneuhof/loom-m3-astro/Button.astro'
+import { startIcon } from '../navigation'
 import '../styles/home.css'
 ---
 <!doctype html>
@@ -24,7 +25,6 @@ import '../styles/home.css'
     <header>
       <a class="brand" href="./" aria-label="Carta home">Carta</a>
       <nav aria-label="Project">
-        <a href="/docs/">Docs</a>
         <a href="https://github.com/southneuhof/carta" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
@@ -39,7 +39,10 @@ import '../styles/home.css'
         <p>A foundation for software you own.</p>
         <div class="action">
           <Button variant="outlined" size="md" href="/docs/demos/">Try demos</Button>
-          <Button variant="filled" size="md" href="/docs/">Get started</Button>
+          <Button variant="filled" size="md" href="/docs/">
+            <svg slot="leading" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={startIcon} /></svg>
+            Get started
+          </Button>
         </div>
       </div>
     </main>

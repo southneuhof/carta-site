@@ -1,5 +1,7 @@
+export const startIcon = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM16 8l-2 6-6 2 2-6 6-2Z'
+
 const topLevelPages = [
-  { id: 'start', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM16 8l-2 6-6 2 2-6 6-2Z' },
+  { id: 'start', icon: startIcon },
   { id: 'demos', icon: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 8h18m-11 3 5 3-5 3Z' },
   { id: 'build-a-module', icon: 'm12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5m-9 5v8M7.5 5.5l9 5' },
 ]
